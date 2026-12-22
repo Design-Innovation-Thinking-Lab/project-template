@@ -24,7 +24,7 @@
 
 ### 1. 接手專案（老師建好 repo 之後）
 
-研究室的專案 repo **一律由老師建立**：學生先把做好的東西壓成 zip、附上專案說明交給老師（做法見研究室的學生指南），老師把程式套進這個範本，在組織 `Design-Innovation-Thinking-Lab` 建好 **Public** repo，開好研究室的 Supabase 專案和 Vercel 專案，再給你這個 repo 的 **Write** 權限。**不要自己建 repo，也不要用個人帳號建資料庫或部署。**
+研究室的專案 repo **一律由老師建立**：老師用這個範本在組織 `Design-Innovation-Thinking-Lab` 建好 **Public** repo，給你這個 repo 的 **Write** 權限，再依專案需要開研究室的 Supabase 專案和 Vercel 專案。你原本的程式有兩種放進來的方式，老師會告訴你用哪一種（做法見研究室的學生指南）：**做法一**是你自己複製進來、請 Claude 做 push 前檢查後 push，老師檢查過 repo 才開網站和資料庫；**做法二**是先交 zip，老師把程式套進範本後放進來。**不要自己建 repo，也不要用個人帳號建資料庫或部署。**
 
 - **Public 代表全世界看得到整個 repo 和所有 commit 紀錄。** 不要放個資、研究資料、聯絡方式或不能公開的程式。
 - **研究室的 Supabase 是共用空間**：組織裡的每位學生都看得到、也改得到所有專案的資料。只放公開或假資料；要用個資、研究資料或合作單位的資料時，先和老師討論。不要動別人專案的資料。
@@ -33,7 +33,7 @@
 接手時：
 
 1. **設定 Git Email**：commit 紀錄會顯示你的 Git Email。在 GitHub 的 **Settings → Emails** 開啟「Keep my email addresses private」，並把本機的 Git Email 設成 GitHub 給你的 noreply 信箱（`git config --global user.email 〈noreply 信箱〉`），之後檢查新的 commit 是否已改用它。
-2. **下載 repo**：`git clone https://github.com/Design-Innovation-Thinking-Lab/〈repo 名稱〉.git`。之後都在這個資料夾開發，不要再改交 zip 之前的舊資料夾。
+2. **下載 repo**：`git clone https://github.com/Design-Innovation-Thinking-Lab/〈repo 名稱〉.git`。之後都在這個資料夾開發，不要再改原本的舊資料夾。做法一：把程式複製進來（不要複製原本的 `.git`、`.env`），照學生指南做完 push 前檢查才 push；push 後告訴老師，老師檢查後才開網站和資料庫。
 3. **確認網站**：
    - 首頁的「連線檢查」顯示 ✅。
    - 到登入頁用你的學校 Email 登入，信裡的連結能回到網站，登入頁顯示「伺服器確認了你的登入身分」。
@@ -67,7 +67,7 @@ npx vercel dev
 `vercel link` 選研究室團隊 **DITLDESIGN** 裡的這個專案。學生的 Viewer 權限能不能執行這幾個指令，研究室試點確認中：
 - **`vercel link` 失敗**：就不能用 `vercel dev`。請找老師或助理，不要自己改用其他方法部署。
 - **`vercel env pull` 失敗**：請老師或助理用老師指定的加密管道給你開發用的值，自己建 `.env.local`，照 `.env.example` 填入。其中 `SUPABASE_SECRET_KEY` 可以讀寫整個資料庫，只能放在自己的電腦：不能傳給別人、不能貼到網頁、聊天或 AI 對話裡，也不能 commit；不要拿別的專案的值來用。懷疑外洩（例如不小心 commit 或貼出去），**馬上告訴老師**，老師會立刻換掉，不用等到專案結束。專案結束時老師也會換掉這把金鑰。
-- `.env.local` 已被 `.gitignore` 擋住，不會被 commit。
+- `.env.local` 還沒被 Git 追蹤時，`.gitignore` 會讓它不被加進 commit；commit 前仍要用 `git status` 確認它沒有被追蹤、也沒有被 `git add`。
 
 ### 3. 開發規則（交接靠這些）
 
